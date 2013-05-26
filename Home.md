@@ -36,44 +36,7 @@ default:
           dsn:  sqlite::memory:
 ```
 
-## Usage
-
-After installing the extension you will have a few options available to you:
-
-1. Writing features with bundled steps only. In this case, you don’t need to create `bootstrap/` folder or custom `FeatureContext` class - Behat will use default `MachinistContext` by default. To see all available steps, run:
-
-```bash
-$ bin/behat -di
-```
-
-2. Subcontexting/extending `DerpTest\Behat\Machinist\Extension\Context\RawMachinistContext` in your feature suite. This will give you ability to use preconfigured Machinist instance altogether with some convenience methods:
-* `getMachinst()`
-* `getBluePrint()`
-* `wipeAll()`
-`RawMachinistContext` doesn’t provide any hooks or definitions, so you can inherit from it in as many subcontexts as you want - you’ll never get `RedundantStepException`.
-
-3. Extending `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` with one of your contexts. Exactly like previous option, but also provides lot of predefined step definitions out of the box. As this context provides step definitions and hooks, you can use it only once inside your feature context tree.
-Keep in mind, that you can not have multiple step definitions with same regex. It will cause `RedundantException`. So, you can inherit from `MachinistContext` only with one of your context/subcontext classes.
-
-4. Subcontexting `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context. Exactly like previous option, but gives you ability to keep your main context class clean.
-```php
-<?php
-use Behat\Behat\Context\BehatContext;
-use DerpTest\Behat\MachinistExtension\Context\MachinistContext;
-
-class FeatureContext extends BehatContext
-{
-    public function __construct(array $parameters)
-    {
-        $this->useContext('machinist', new MachinistContext());
-    }
-}
-```
-
-5. Implementing `DerpTest\Behat\MachinistExtension\Context\MachinistAwareInterface` with your context or its subcontexts.
-
-There’s common things between last 5 methods. In each of those, target context will implement `setMachinist(Machinist $machinist)` and `setMachinistParameters(array $parameters)` methods. Those methods would be automatically called immediately after each context creation before each scenario. And this `$machinist` instance will be preconfigured based on the settings you’ve provided in your `behat.yml`.
-
+* [Using the extension](Usage)
 ## Configuration
 Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.  Configuration can be done in the conventional Machinist fashion in a bootstrap file as well as with the Behat YAML.  Please remember that the YAML based configuration allows you to override your settings for multiple environments.
 
