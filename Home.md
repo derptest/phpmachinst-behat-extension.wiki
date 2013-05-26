@@ -135,6 +135,6 @@ default:
             replicaSet: rs1
 ```
 _The `username` and `password` for this store can be specified in any of the following:_
-* _The `dsn` as defined by the PHP Mongo client_
-* _As an `option` as defined by the PHP Mongo Client_
+* _The `dsn` as defined by the [PHP Mongo Client](http://www.php.net/manual/en/mongoclient.construct.php)_
+* _As an `option` as defined by the [PHP Mongo Client](http://www.php.net/manual/en/mongoclient.construct.php)_
 * _With the `user` and `password` options of the store_
