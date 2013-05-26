@@ -9,7 +9,7 @@ Stores must be configured to inform PHP Machinist where to connect and what prop
 
 When configuring a store the store definition must provide a unique name.  This name will be used when specifying blueprints.  If the name is `default`, no store name will be required in the blueprint configuration.
 
-There are two store types currently.  Native stores and Doctrine stores.
+There are currently two types of stores: native stores and doctrine stores.
 
 ### Native Stores
 
