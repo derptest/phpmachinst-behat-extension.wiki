@@ -21,7 +21,7 @@ PDO stores are for direct connections to the data store.
 
 ### Doctrine Stores
 
-Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require that the extension be installed.
+Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require the extension to be installed.
 
 ## Blueprints
 Blueprints are the representation of data structures within PHP Machinist.  They are configures with the following:
