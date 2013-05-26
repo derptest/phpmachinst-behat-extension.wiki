@@ -14,9 +14,20 @@ Blueprints are the representation of data structures within PHP Machinist.  They
 
 ### Stores
 When configuring a store the store definition must provide a unique name.  This name will be used when specifying blueprints.  If the name is `default`, no store name will be required in the blueprint configuration.
-There are 5 stores that are currently implemented:
+
+There are two store types currently.  PDO stores and Doctrine stores.
+
+### PDO Stores
+
+PDO stores are for direct connections to the data store.  
+
 * [SQLite (PDO)](PDO-SQLite-Store-Configuration)
-#### MySQL (PDO)
+* [MySQL (PDO)](PDO-MySQL-Store-Configuration)
+
+### Doctrine Stores
+
+Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require that the extension be installed.
+
 The `type` for MySQL is `mysql` and the `dsn` must follow the [MySQL PDO DSN format](http://www.php.net/manual/en/ref.pdo-mysql.connection.php).  `user`, `password`, and `options` are optional.  `user` will default to `root` as that is common for many development machines.
 
 **Example:**
