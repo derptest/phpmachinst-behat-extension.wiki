@@ -73,3 +73,24 @@ class FeatureContext extends BehatContext
 5. Implementing `DerpTest\Behat\MachinistExtension\Context\MachinistAwareInterface` with your context or its subcontexts.
 
 There’s common things between last 5 methods. In each of those, target context will implement `setMachinist(Machinist $machinist)` and `setMachinistParameters(array $parameters)` methods. Those methods would be automatically called immediately after each context creation before each scenario. And this `$machinist` instance will be preconfigured based on the settings you’ve provided in your `behat.yml`.
+
+## Configuration
+Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.
+### Stores
+When configuring a store the store definition must provide a unique name.  This name will be used when specifying blueprints.  If the name is `default`, no store name will be required in the blueprint configuration.
+There are 5 stores that are currently implemented:
+#### SQLite (PDO)
+The `type` for SQLite is `sqlite` and the `dsn` must follow the [SQLite PDO DSN format](http://us1.php.net/manual/en/ref.pdo-sqlite.connection.php).
+Example:
+```yaml
+# behat.yml
+default:
+  # ...
+  extensions:
+    \DerpTest\Behat\MachinistExtension\Extension:
+      store:
+        default:
+          type: sqlite
+          dsn:  sqlite::memory:
+```
+SQLite is fairly popular for PDO testing as it is light weight and does not require a server.  Please keep in mind that a SQLite memory store will not work for Mink tests.  The browser client will not be using the same connection and thus not the same data.  If you want the speed of a memory store, you may want to consider a RAM disk and a file based SQLite store.  You may be able to share a SQLite memory store if you are using Symfony2 and the [Symfony2 Extension](http://extensions.behat.org/symfony2/).  See the Doctrine ORM instructions for that solution.
