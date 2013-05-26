@@ -1,4 +1,4 @@
-The `type` for Doctrine MongoDB is `doctrine-mongo` and the `service_id` is the Symfony2 application's service container ID for the document manager that will be used for this Store. No other configuration options are valid for this store.
+The `type` for Doctrine MongoDB is `doctrine-mongo`. The optional `service_id` is the Symfony2 application's service container ID for the document manager that will identify which document manager to use for this Store.   If no option is specified, the default document manager service `doctrine_mongodb.odm.document_manager` will be used. No other configuration options are valid for this store.
 
 **Example:**
 ```yaml
