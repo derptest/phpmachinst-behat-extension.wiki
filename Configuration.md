@@ -23,6 +23,9 @@ PDO stores are for direct connections to the data store.
 
 Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require the extension to be installed.
 
+* [Dotrine (ORM)](Doctrine-ORM-Store-Configuration) _This is the Doctrine implementation for relational databases._
+* [Doctrine MongoDB (ODM)](Doctrine-ODM-MongoDB) _This is the MongoDB implementation of Doctrine ODM for document databases._
+
 ## Blueprints
 Blueprints are the representation of data structures within PHP Machinist.  They are configures with the following:
 * Default values for properties of those data entities.  Default values are extremely helpful when dealing with entity properties that are inconsequential to the application logic and flow but are required by the entity definition in the underlying data store.  Having defaults saves a great deal of time as well as reduces clutter in your Behat feature steps as you represent the data in table form.
