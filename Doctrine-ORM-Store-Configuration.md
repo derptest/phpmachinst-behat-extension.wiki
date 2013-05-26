@@ -9,7 +9,7 @@ default:
     \DerpTest\Behat\MachinistExtension\Extension:
       store:
         default:
-          type:       doctrine-orm
+          type: doctrine-orm
 ```
 
 **Named Entity Manager Example:** _the default entity manager is used simply as an example
