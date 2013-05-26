@@ -76,7 +76,8 @@ There’s common things between last 5 methods. In each of those, target context
 
 ## Configuration
 Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.  Configuration can be done in the conventional Machinist fashion in a bootstrap file as well as with the Behat YAML.
-_Sharing stores and machines with other testing platforms like PHPUnit are not uncommon.  Also, many developers prefer configuring via code over semantic configuration.  Either way is perfectly acceptable and holds no real advantage over the other.  For information regarding code based configuration, see the PHP Machinist documentation._
+
+_There are many reason for using code based configuration of store and machines.  If you are migrating from an earlier version of PHP Machinist with Behat, multiple testing platforms that utilize PHP Machinist, or just plain prefer configuring via code over semantic configuration, code configuration may be your best bet.  Either way is perfectly acceptable and holds no real advantage over the other.  For information regarding code based configuration, see the [PHP Machinist](https://github.com/derptest/phpmachinst) documentation._
 ### Stores
 When configuring a store the store definition must provide a unique name.  This name will be used when specifying blueprints.  If the name is `default`, no store name will be required in the blueprint configuration.
 There are 5 stores that are currently implemented:
