@@ -75,7 +75,8 @@ class FeatureContext extends BehatContext
 There’s common things between last 5 methods. In each of those, target context will implement `setMachinist(Machinist $machinist)` and `setMachinistParameters(array $parameters)` methods. Those methods would be automatically called immediately after each context creation before each scenario. And this `$machinist` instance will be preconfigured based on the settings you’ve provided in your `behat.yml`.
 
 ## Configuration
-Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.
+Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.  Configuration can be done in the conventional Machinist fashion in a bootstrap file as well as with the Behat YAML.
+_Sharing stores and machines with other testing platforms like PHPUnit are not uncommon.  Also, many developers prefer configuring via code over semantic configuration.  Either way is perfectly acceptable and holds no real advantage over the other.  For information regarding code based configuration, see the PHP Machinist documentation._
 ### Stores
 When configuring a store the store definition must provide a unique name.  This name will be used when specifying blueprints.  If the name is `default`, no store name will be required in the blueprint configuration.
 There are 5 stores that are currently implemented:
@@ -131,4 +132,3 @@ _The `username` and `password` for this store can be specified in any of the fol
 * _The `dsn` as defined by the PHP Mongo client_
 * _As an `option` as defined by the PHP Mongo Client_
 * _With the `user` and `password` options of the store_
-
