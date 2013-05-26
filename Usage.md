@@ -11,9 +11,28 @@ $ bin/behat -di
 ### Extend the Raw Machinist Context
 Extending `DerpTest\Behat\Machinist\Extension\Context\RawMachinistContext` in your feature suite will give you the ability to access the Machinist instance with the convenience methods `getMachinst()`.  `RawMachinistContext` doesn’t provide any hooks or definitions, so you can inherit from it in as many sub-contexts as you want. You’ll never get `RedundantStepException`.
 
+```php
+<?php
+use DerpTest\Behat\MachinistExtension\Context\RawMachinistContext;
+
+class FeatureContext extends RawMachinistContext
+{
+    // ...
+}
+```
+
 ### Extend the Machinist Context
 Extending `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` with one of your contexts works exactly like previous option, but also provides lot of predefined step definitions out of the box. As this context provides step definitions and hooks, you can use it only once inside your feature context tree.
 Keep in mind, that you can not have multiple step definitions with same regex. It will cause `RedundantException`. So, you can inherit from `MachinistContext` only with one of your context/sub-context classes.
+```php
+<?php
+use DerpTest\Behat\MachinistExtension\Context\MachinistContext;
+
+class FeatureContext extends MachinistContext
+{
+    // ...
+}
+```
 
 ### Sub-context the Machinist Context in Your Main Context
 Sub-context `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context
@@ -29,6 +48,9 @@ class FeatureContext extends BehatContext
     {
         $this->useContext('machinist', new MachinistContext());
     }
+
+    // ...
+
 }
 ```
 
