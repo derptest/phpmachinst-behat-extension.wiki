@@ -1,0 +1,1 @@
+Welcome to the phpmachinst-behat-extension wiki!
