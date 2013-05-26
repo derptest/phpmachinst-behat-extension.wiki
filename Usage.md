@@ -11,7 +11,7 @@ $ bin/behat -di
 ### Extend the Raw Machinist Context
 Extending `DerpTest\Behat\Machinist\Extension\Context\RawMachinistContext` in your feature suite will give you the ability to access the Machinist instance with the convenience methods `getMachinst()`.  `RawMachinistContext` doesn’t provide any hooks or definitions, so you can inherit from it in as many sub-contexts as you want. You’ll never get `RedundantStepException`.
 
-## Extend the Machinist Context
+### Extend the Machinist Context
 Extending `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` with one of your contexts works exactly like previous option, but also provides lot of predefined step definitions out of the box. As this context provides step definitions and hooks, you can use it only once inside your feature context tree.
 Keep in mind, that you can not have multiple step definitions with same regex. It will cause `RedundantException`. So, you can inherit from `MachinistContext` only with one of your context/sub-context classes.
 
@@ -32,6 +32,5 @@ class FeatureContext extends BehatContext
 }
 ```
 
-### Implementing `DerpTest\Behat\MachinistExtension\Context\MachinistAwareInterface` with your context or its sub-contexts
-
-There’s common things between last 5 methods. In each of those, target context will implement `setMachinist(Machinist $machinist)` and `setMachinistParameters(array $parameters)` methods. Those methods would be automatically called immediately after each context creation before each scenario. And this `$machinist` instance will be preconfigured based on the settings you’ve provided in your `behat.yml`.
+### Implement the MachinistAwareInterface in Your Main Context
+Implementing `DerpTest\Behat\MachinistExtension\Context\MachinistAwareInterface` with your context or its sub-contexts will inject a PHP Machinist instance and the associated parameters via the implemented `setMachinist(Machinist $machinist)` and `setMachinistParameters(array $parameters)` methods. Those methods would be automatically called immediately after each context creation before each scenario. And this `$machinist` instance will be preconfigured based on the settings you’ve provided in your `behat.yml`.  This is an advanced feature and will require an understanding of semantic configuration of the [Symfony Dependency Injection Container](http://symfony.com/doc/current/components/dependency_injection/index.html) to determine the expected structure and the values of the parameters array. 
