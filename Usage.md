@@ -8,19 +8,16 @@ In this case, you don’t need to create `bootstrap/` folder or custom `FeatureC
 $ bin/behat -di
 ```
 
-### Sub-Context/Extending `DerpTest\Behat\Machinist\Extension\Context\RawMachinistContext` in your feature suite
-This will give you ability to use preconfigured Machinist instance altogether with some convenience methods:
-* `getMachinst()`
-* `getBluePrint()`
-* `wipeAll()`
-`RawMachinistContext` doesn’t provide any hooks or definitions, so you can inherit from it in as many sub-contexts as you want - you’ll never get `RedundantStepException`.
+### Extend the Raw Machinist Context
+Extending `DerpTest\Behat\Machinist\Extension\Context\RawMachinistContext` in your feature suite will give you the ability to access the Machinist instance with the convenience methods `getMachinst()`.  `RawMachinistContext` doesn’t provide any hooks or definitions, so you can inherit from it in as many sub-contexts as you want. You’ll never get `RedundantStepException`.
 
-## Extending `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` with one of your contexts
-Exactly like previous option, but also provides lot of predefined step definitions out of the box. As this context provides step definitions and hooks, you can use it only once inside your feature context tree.
+## Extend the Machinist Context
+Extending `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` with one of your contexts works exactly like previous option, but also provides lot of predefined step definitions out of the box. As this context provides step definitions and hooks, you can use it only once inside your feature context tree.
 Keep in mind, that you can not have multiple step definitions with same regex. It will cause `RedundantException`. So, you can inherit from `MachinistContext` only with one of your context/sub-context classes.
 
-### Sub-context `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context
-Exactly like previous option, but gives you ability to keep your main context class clean.
+### Sub-context the Machinist Context in Your Main Context
+Sub-context `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context
+The result is similar to the previous option, but gives you ability to keep your main context class clean.
 ```php
 <?php
 use Behat\Behat\Context\BehatContext;
