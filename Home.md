@@ -97,6 +97,9 @@ default:
           dsn:  sqlite::memory:
 ```
 _SQLite is fairly popular for PDO testing as it is light weight and does not require a server.  Please keep in mind that a SQLite memory store will not work for Mink tests.  The browser client will not be using the same connection and thus not the same data.  If you want the speed of a memory store, you may want to consider a RAM disk and a file based SQLite store.  You may be able to share a SQLite memory store if you are using Symfony2 and the [Symfony2 Extension](http://extensions.behat.org/symfony2/).  See the Doctrine ORM instructions for that solution._
+
+_**Notice**: When specifying PDO options, use the integer equivalent of the constant._
+
 #### MySQL (PDO)
 The `type` for MySQL is `mysql` and the `dsn` must follow the [MySQL PDO DSN format](http://www.php.net/manual/en/ref.pdo-mysql.connection.php).  `user`, `password`, and `options` are optional.  `user` will default to `root` as that is common for many development machines.
 
@@ -114,8 +117,9 @@ default:
           user:     mysqlUser
           password: mysqlPassword
           options:
-            option1: option1Value
+            1002: SET NAMES utf8
 ```
+_**Notice**: When specifying PDO options, use the integer equivalent of the constant._
 #### MongoDB
 The `type` for MongoDB is `mongo` and the `dsn` must follow the [Mongo DSN Format](http://www.php.net/manual/en/mongoclient.construct.php). `user`, `password` and `options` are optional for this store configuration.
 
