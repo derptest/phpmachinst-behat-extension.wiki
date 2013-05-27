@@ -18,4 +18,4 @@ Please take note to some of the magic behind the scenes. Note that we did not sp
 Use of this step will either delete all data or truncate the table/collection related to the named blueprint.  This is a useful step to run when you need to reset a particular blueprint that had been populated with default data in a background definition or hook.
 
 ### @Given /^there are no machines$/
-Use of this step will either delete all data or truncate the tables/collections related to all defined blueprints.  This is a useful step to run and the beginning of every scenario to ensure the state of the tables/collections is known.
+Use of this step will either delete all data or truncate the tables/collections related to all defined blueprints.  This is a useful step to run and the beginning of every scenario to ensure the state of the tables/collections is known.  This is usually better suited foe a hook.  See the [Hooks](Hooks) wiki page for more information.
