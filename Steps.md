@@ -39,7 +39,7 @@ Scenario: I can create users
 
 ```
 ### @Then /^only the following (\w+) is found:$/
-This step works just like the previous step with one exception.  This step verifies that the table/collection for the named blueprint contains no data other than the data specified in the table.
+This step works just like the previous step with one exception.  This step verifies that the table/collection for the named blueprint contains **only** the data specified in the table.
 
 ### @Given /^there are no (\w+) machines$/
 Use of this step will either delete all data or truncate the table/collection related to the named blueprint.  This is a useful step to run when you need to reset a particular blueprint that had been populated with default data in a background definition or hook.
