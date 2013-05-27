@@ -33,11 +33,86 @@ Blueprints are the representation of data structures within PHP Machinist.  They
 
 ### Blueprint properties
 Blueprints have the following properties:
+* `store` is the defined Machinist store that houses the table or collection for the blueprint.  If no value is provided, the `default` store will be used.
 * `entity` is the name of the table or collection in the store that the blueprint define.  If no value is given, the blueprint identifier will be used.
 * `defaults` is a hash of entity properties and their values
 * `relationships` is a definition with a name to identify the relationship and the following properties:
-* * `blueprint` is the name blueprint that is related to the owning blueprint
-* * `foreign` is the name of the ID property in the foreign blueprint to relate to the owning blueprint.  If not value is given, it will default to `id`
-* * `local` the name of the property on the owning blueprint that has the value of the foreign ID.  If no value is given it will default to the concatenation of the `entity` value and `Id`.  For example, if the `entity` value was `customer`, the default `local` value would be `customerId`.
+* * The blueprint for the relationship is the key of the relationship definition with the following properties
+* * * `foreign` is the name of the ID property in the foreign blueprint to relate to the owning blueprint.  If not value is given, it will default to `id`
+* * * `local` the name of the property on the owning blueprint that has the value of the foreign ID.  If no value is given it will default to the concatenation of the `entity` value and `Id`.  For example, if the `entity` value was `customer`, the default `local` value would be `customerId`.
+
+### Examples
+The following examples are based on a SQLite database with two tables.  The tables are defined as follows.
+
+* user
+* * id
+* * name
+* * email
+* * companyId
+* * active
+
+* company
+* * id
+* * name
+* * streetAddress
+* * city
+* * state
+* * zip
 
 
+
+#### Explicit Names
+''''yaml
+# behat.yml
+default:
+  # ...
+  extensions:
+    \DerpTest\Behat\MachinistExtension\Extension:
+      store:
+        default:
+          type:     sqlite
+          dsn:      sqlite::memory:
+      blueprint:
+        company:
+          entity: company
+          store:  default
+          defaults:
+            streetAddress: 123 Any Street
+            city:          Any Town
+            state:         NV
+            zip:           89101
+        user:
+          entity: user
+          store: default
+          defaults:
+            active: true
+          relationships:
+            company:
+              local:   companyId
+              foreign: id
+'''
+
+#### Utilizing Defaults Names
+''''yaml
+# behat.yml
+default:
+  # ...
+  extensions:
+    \DerpTest\Behat\MachinistExtension\Extension:
+      store:
+        default:
+          type:     sqlite
+          dsn:      sqlite::memory:
+      blueprint:
+        company:
+          defaults:
+            streetAddress: 123 Any Street
+            city:          Any Town
+            state:         NV
+            zip:           89101
+        user:
+          defaults:
+            active: true
+          relationships:
+            company: ~
+'''            
