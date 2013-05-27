@@ -12,5 +12,5 @@ _Configuring the extension is the most complex part of the entire process.  Step
 3. [Use the extension](wiki/Usage): 
 _As this is an extension, there are numerous ways to use PHP Machinist and its Behat context in your Behat tests.  More is better in this case for sure._
 
-4. [Example Scenarios](wiki/Examples): 
-_Example scenarios are included to help you understand the entire process and see some of the power of PHP Machinist in Behat._
+4. [Included Steps](wiki/Steps): 
+_The PHP Machinist Behat extension includes some generic steps to help with data fixtures and data validation._
