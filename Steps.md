@@ -1,7 +1,7 @@
 Below are some examples and clarifications on how to use the Behat steps provided by the PHP Machinist extension.
 
 ### @Given /^the following (\w+) exists:$/
-This step will add data to table/collection via a named blueprint.  As it ends with a colon, it will receive data in a table format.  The table header will contain property/field names for the blueprint and the rows of the body will reflect a singular entity each.  For multidimensional documents or Doctrine embedded documents, use dot notation for the column, e.g.: `for.bar.baz`.  Here is an example of a test for a REST implementation based on the blueprint example on the [Configuration wiki page](Configuration):
+This step will add data to table/collection via a named blueprint.  As it ends with a colon, it will receive data in a table format.  The table header will contain property/column names for the blueprint and the rows of the body will reflect a singular entity each.  For multidimensional documents or Doctrine embedded documents, use dot notation for the name, e.g.: `for.bar.baz`.  Here is an example of a test for a REST implementation based on the blueprint example on the [Configuration wiki page](Configuration):
 
 ```gherkin
 Scenario: I can read user entries
