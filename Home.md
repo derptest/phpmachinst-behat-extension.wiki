@@ -1,7 +1,7 @@
 # PHP Machinist Behat Extension
 
 ## Overview
-The PHP Machinist Behat Extension allows you to manage data fixtures via simple Behat steps. The following steps are required to utilize the extension in your Behat feature tests:
+The PHP Machinist Behat Extension allows you to manage data fixtures via simple Behat steps. Following these steps to utilize the extension in your Behat feature tests:
 
 1. [Install the extension](wiki/Installation): 
 _Installing the extension is fairly straight forward thanks to Composer._
