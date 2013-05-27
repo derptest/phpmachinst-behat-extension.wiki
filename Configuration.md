@@ -27,6 +27,17 @@ Doctrine stores are specifically for use with the [Behat Symfony2 Extension](htt
 * [Doctrine MongoDB (ODM)](Doctrine-ODM-MongoDB) _This is the MongoDB implementation of Doctrine ODM for document databases._
 
 ## Blueprints
-Blueprints are the representation of data structures within PHP Machinist.  They are configures with the following:
+Blueprints are the representation of data structures within PHP Machinist.  They are configured with the following:
 * Default values for properties of those data entities.  Default values are extremely helpful when dealing with entity properties that are inconsequential to the application logic and flow but are required by the entity definition in the underlying data store.  Having defaults saves a great deal of time as well as reduces clutter in your Behat feature steps as you represent the data in table form.
 * Relationships with other blueprints.  These relationships definitions will allow PHP Machinist to link data entities together without the user having to maintain IDs and state.  This is especially helpful for data stores that automatically generate ID values.
+
+### Blueprint properties
+Blueprints have the following properties:
+* `entity` is the name of the table or collection in the store that the blueprint define.  If no value is given, the blueprint identifier will be used.
+* `defaults` is a hash of entity properties and their values
+* `relationships` is a definition with a name to identify the relationship and the following properties:
+* * `blueprint` is the name blueprint that is related to the owning blueprint
+* * `foreign` is the name of the ID property in the foreign blueprint to relate to the owning blueprint.  If not value is given, it will default to `id`
+* * `local` the name of the property on the owning blueprint that has the value of the foreign ID.  If no value is given it will default to the concatenation of the `entity` value and `Id`.  For example, if the `entity` value was `customer`, the default `local` value would be `customerId`.
+
+
