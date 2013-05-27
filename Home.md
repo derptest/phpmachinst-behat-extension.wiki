@@ -14,3 +14,6 @@ _As this is an extension, there are numerous ways to use PHP Machinist and its B
 
 4. [Use the included steps](wiki/Steps): 
 _The PHP Machinist Behat extension includes some generic steps to help with data fixtures and data validation._
+
+5. [Add some hooks](wiki/Hooks):
+_Hooks are a fantastic way to prepare your system for tests by creating a useable known state.
