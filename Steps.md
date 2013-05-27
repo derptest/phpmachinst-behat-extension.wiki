@@ -1,4 +1,4 @@
-## Errata
+## Before we get started
 ### Special Values in Steps
 In cases where data is specified in steps, special values need to be used for values that cannot be accurately represented by text.  Those values are defined as:
 * {null}: Use a `null` value
