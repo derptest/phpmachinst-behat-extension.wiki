@@ -1,7 +1,7 @@
 # Using the PHP Machinist Behat Extension
 
 After installing the extension you will have a few options available to you:
-* [Writing features with bundled steps only](#writing-features-with-bundled-steps-only)
+* [Writing features with bundled steps only](#Writing Features with Bundled Steps Only)
 
 ### Writing Features with Bundled Steps Only
 In this case, you don’t need to create `bootstrap/` folder or custom `FeatureContext` class - Behat will use default `MachinistContext` by default. To see all available steps, run:
