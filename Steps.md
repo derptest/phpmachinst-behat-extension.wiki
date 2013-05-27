@@ -1,3 +1,10 @@
+## Special Values in Steps
+In cases where data is specified in steps, special values need to be used for values that cannot be accurately represented by text.  Those values are defined as:
+* {null}: Use a `null` value
+* {true}: Use the boolean value of `true`
+* {false}: Use the boolean value of `false`
+
+## Using Steps
 Below are some examples and clarifications on how to use the Behat steps provided by the PHP Machinist extension.
 
 ### @Given /^the following (\w+) exists:$/
@@ -13,6 +20,20 @@ Scenario: I can read user entries
 ```
 
 Please take note to some of the magic behind the scenes. Note that we did not specify a `companyId` column.  We used the named relationship `company` to identify the company entity.  We also provided the value `name: Company Bar` in the first row.  This will perform _find or add_ logic on the blueprint.  If a company with the `name` of `Company Bar` can be found by machinist, it will use that company.  If none is found, it will create a company with the `name` property set to `Company Bar`.  It will use the defaults set forth in the blueprint for the rest of the properties.  This functionality will provide for more concise and highly readable testing steps. 
+
+### @Then /^the following (\w+) are found:$/
+This step will verify that records can be found in the table/collection for the   Here is an example of a test for a REST implementation based on the blueprint example on the [Configuration wiki page](Configuration):
+
+```gherkin
+Scenario: I can read user entries
+  Given the following user exists:
+    | name | email           | company           |
+    | foo  | foo@company.com | name: Company Bar |
+    | fiz  | fiz@company.com | name: Baz, Inc    |
+
+```
+### @Then /^only the following (\w+) are found:$/
+This step works just like the previous step with one exception.  This step verifies that the table/collection for the named blueprint contains no data other than the data specified in the table.
 
 ### @Given /^there are no (\w+) machines$/
 Use of this step will either delete all data or truncate the table/collection related to the named blueprint.  This is a useful step to run when you need to reset a particular blueprint that had been populated with default data in a background definition or hook.
