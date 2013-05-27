@@ -1,14 +1,18 @@
-## Special Values in Steps
+## Errata
+### Special Values in Steps
 In cases where data is specified in steps, special values need to be used for values that cannot be accurately represented by text.  Those values are defined as:
 * {null}: Use a `null` value
 * {true}: Use the boolean value of `true`
 * {false}: Use the boolean value of `false`
 
+### Multidimensional/Embedded Documents in Steps
+For multidimensional documents or Doctrine embedded documents, use dot notation for the name of a property/column, e.g.: `for.bar.baz`.
+
 ## Using Steps
 Below are some examples and clarifications on how to use the Behat steps provided by the PHP Machinist extension.
 
 ### @Given /^the following (\w+) exists:$/
-This step will add data to table/collection via a named blueprint.  As it ends with a colon, it will receive data in a table format.  The table header will contain property/column names for the blueprint and the rows of the body will reflect a singular entity each.  For multidimensional documents or Doctrine embedded documents, use dot notation for the name, e.g.: `for.bar.baz`.  Here is an example of a test for a REST implementation based on the blueprint example on the [Configuration wiki page](Configuration):
+This step will add data to table/collection via a named blueprint.  As it ends with a colon, it will receive data in a table format.  The table header will contain property/column names for the blueprint and the rows of the body will reflect a singular entity each.  Here is an example of a test for a REST implementation based on the blueprint example on the [Configuration wiki page](Configuration):
 
 ```gherkin
 Scenario: I can read user entries
