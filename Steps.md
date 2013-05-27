@@ -25,18 +25,20 @@ Scenario: I can read user entries
 
 Please take note to some of the magic behind the scenes. Note that we did not specify a `companyId` column.  We used the named relationship `company` to identify the company entity.  We also provided the value `name: Company Bar` in the first row.  This will perform _find or add_ logic on the blueprint.  If a company with the `name` of `Company Bar` can be found by machinist, it will use that company.  If none is found, it will create a company with the `name` property set to `Company Bar`.  It will use the defaults set forth in the blueprint for the rest of the properties.  This functionality will provide for more concise and highly readable testing steps. 
 
-### @Then /^the following (\w+) are found:$/
-This step will verify that records can be found in the table/collection for the   Here is an example of a test for a REST implementation based on the blueprint example on the [Configuration wiki page](Configuration):
+### @Then /^the following (\w+) is found:$/
+This step will verify that records can be found in the table/collection for the named blueprint.  Here is an example of a test for an implementation based on the blueprint example on the [Configuration wiki page](Configuration):
 
 ```gherkin
-Scenario: I can read user entries
-  Given the following user exists:
+Scenario: I can create users
+  # ...
+
+  Then then following user is found:
     | name | email           | company           |
     | foo  | foo@company.com | name: Company Bar |
     | fiz  | fiz@company.com | name: Baz, Inc    |
 
 ```
-### @Then /^only the following (\w+) are found:$/
+### @Then /^only the following (\w+) is found:$/
 This step works just like the previous step with one exception.  This step verifies that the table/collection for the named blueprint contains no data other than the data specified in the table.
 
 ### @Given /^there are no (\w+) machines$/
