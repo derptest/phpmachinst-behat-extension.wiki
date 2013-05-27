@@ -37,27 +37,27 @@ Blueprints have the following properties:
 * `entity` is the name of the table or collection in the store that the blueprint define.  If no value is given, the blueprint identifier will be used.
 * `defaults` is a hash of entity properties and their values
 * `relationships` is a definition with a name to identify the relationship and the following properties:
-** The blueprint for the relationship is the key of the relationship definition with the following properties
-*** `foreign` is the name of the ID property in the foreign blueprint to relate to the owning blueprint.  If not value is given, it will default to `id`
-*** `local` the name of the property on the owning blueprint that has the value of the foreign ID.  If no value is given it will default to the concatenation of the `entity` value and `Id`.  For example, if the `entity` value was `customer`, the default `local` value would be `customerId`.
+    * The blueprint for the relationship is the key of the relationship definition with the following properties
+        * `foreign` is the name of the ID property in the foreign blueprint to relate to the owning blueprint.  If not value is given, it will default to `id`
+        * `local` the name of the property on the owning blueprint that has the value of the foreign ID.  If no value is given it will default to the concatenation of the `entity` value and `Id`.  For example, if the `entity` value was `customer`, the default `local` value would be `customerId`.
 
 ### Examples
 The following examples are based on a SQLite database with two tables.  The tables are defined as follows.
 
 * user
-** id
-** name
-** email
-** companyId
-** active
+    * id
+    * name
+    * email
+    * companyId
+    * active
 
 * company
-** id
-** name
-** streetAddress
-** city
-** state
-** zip
+    * id
+    * name
+    * streetAddress
+    * city
+    * state
+    * zip
 
 
 
