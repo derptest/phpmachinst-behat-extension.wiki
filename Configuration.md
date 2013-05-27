@@ -62,7 +62,7 @@ The following examples are based on a SQLite database with two tables.  The tabl
 
 
 #### Explicit Names
-'''yaml
+```yaml
 # behat.yml
 default:
   # ...
@@ -90,10 +90,10 @@ default:
             company:
               local:   companyId
               foreign: id
-'''
+```
 
 #### Utilizing Defaults Names
-'''yaml
+```yaml
 # behat.yml
 default:
   # ...
@@ -115,4 +115,4 @@ default:
             active: true
           relationships:
             company: ~
-'''
+```
