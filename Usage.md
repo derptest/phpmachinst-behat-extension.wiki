@@ -2,13 +2,13 @@
 
 After installing the extension you will have a few options available to you:
 
-### Writing Features with Bundled Steps Only
+### Writing Features with Bundled Steps Only (Easiest)
 In this case, you don’t need to create `bootstrap/` folder or custom `FeatureContext` class - Behat will use default `MachinistContext` by default. To see all available steps, run:
 ```bash
 $ bin/behat -di
 ```
 
-### Sub-context the Machinist Context in Your Main Context
+### Sub-context the Machinist Context in Your Main Context (Preferred)
 Sub-context `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context
 The result is similar to the previous option, but gives you ability to keep your main context class clean.
 ```php
@@ -54,5 +54,5 @@ class FeatureContext extends MachinistContext
 }
 ```
 
-### Implement the MachinistAwareInterface in Your Main Context
+### Implement the MachinistAwareInterface in Your Main Context (Advanced)
 Implementing `DerpTest\Behat\MachinistExtension\Context\MachinistAwareInterface` with your context or its sub-contexts will inject a PHP Machinist instance and the associated parameters via the implemented `setMachinist(Machinist $machinist)` and `setMachinistParameters(array $parameters)` methods. Those methods would be automatically called immediately after each context creation before each scenario. And this `$machinist` instance will be preconfigured based on the settings you’ve provided in your `behat.yml`.  This is an advanced feature and will require an understanding of semantic configuration of the [Symfony Dependency Injection Container](http://symfony.com/doc/current/components/dependency_injection/index.html) to determine the expected structure and the values of the parameters array. 
