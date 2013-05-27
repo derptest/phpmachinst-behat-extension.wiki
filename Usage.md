@@ -1,11 +1,36 @@
 # Using the PHP Machinist Behat Extension
 
 After installing the extension you will have a few options available to you:
+* <a href="#writing-features-with-bundled-steps-only">Writing features with bundled steps only</a> (Easiest)
+* <a href="#sub-context-the-machinist-context-in-your-main-context">Sub-context the Machinist context in your main context</a> (Preferred)
+* <a href="#extend-the-raw-machinist-context">Extend the Raw Machinist Context</a>
+* [Extend the Machinist Context](#extend-the-machinist-context)
+* [Implement the MachinistAwareInterface](#implement-the-machinistawareinterface-in-your-main-context) (Advanced)
 
-### Writing features with bundled steps only
+### Writing Features with Bundled Steps Only
 In this case, you don’t need to create `bootstrap/` folder or custom `FeatureContext` class - Behat will use default `MachinistContext` by default. To see all available steps, run:
 ```bash
 $ bin/behat -di
+```
+
+### Sub-context the Machinist Context in Your Main Context
+Sub-context `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context
+The result is similar to the previous option, but gives you ability to keep your main context class clean.
+```php
+<?php
+use Behat\Behat\Context\BehatContext;
+use DerpTest\Behat\MachinistExtension\Context\MachinistContext;
+
+class FeatureContext extends BehatContext
+{
+    public function __construct(array $parameters)
+    {
+        $this->useContext('machinist', new MachinistContext());
+    }
+
+    // ...
+
+}
 ```
 
 ### Extend the Raw Machinist Context
@@ -31,26 +56,6 @@ use DerpTest\Behat\MachinistExtension\Context\MachinistContext;
 class FeatureContext extends MachinistContext
 {
     // ...
-}
-```
-
-### Sub-context the Machinist Context in Your Main Context
-Sub-context `DerpTest\Behat\Machinist\Extension\Context\MachinistContext` in your main context
-The result is similar to the previous option, but gives you ability to keep your main context class clean.
-```php
-<?php
-use Behat\Behat\Context\BehatContext;
-use DerpTest\Behat\MachinistExtension\Context\MachinistContext;
-
-class FeatureContext extends BehatContext
-{
-    public function __construct(array $parameters)
-    {
-        $this->useContext('machinist', new MachinistContext());
-    }
-
-    // ...
-
 }
 ```
 
