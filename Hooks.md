@@ -25,7 +25,8 @@ class FeatureContext extends BehatContext
          $machinist->wipeAll();
          $machinist->getBlueprint('user')->make(array(
              'username' => 'defaultUser',
-             'password' => md5('defaultPassword')
+             'password' => md5('defaultPassword'),
+             'active'   => true
          ));
      }
 
