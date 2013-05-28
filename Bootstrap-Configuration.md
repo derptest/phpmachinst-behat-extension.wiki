@@ -4,6 +4,7 @@ If you want to configure PHP Machinist via the bootstrap, you will need to perfo
 
     **Example:**
     ```php
+    <?php
     // bootstrap/machinist.php
 
     namespace Application\Bootstrap\Machinist;
