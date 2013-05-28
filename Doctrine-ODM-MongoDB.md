@@ -1,4 +1,6 @@
-The `type` for Doctrine MongoDB is `doctrine-mongo`. The "default" document manager will be access by default.  To specify individual document managers or a non-default document manager, you will need to specify the document managers to include in the ` document-managers` attribute.
+## Not yet implemented
+
+The configuration for Doctrine MongoDB is `doctrine-mongo`. The "default" document manager will be access by default.  To specify individual document managers or a non-default document manager, you will need to specify the document managers to include in the ` document-managers` attribute.
 
 **Default Document Manager Example:**
 ```yaml
