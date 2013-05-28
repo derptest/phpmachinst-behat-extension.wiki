@@ -46,7 +46,7 @@ If you want to configure PHP Machinist via the bootstrap, you will need to perfo
        # ...
       extensions:
         \DerpTest\Behat\MachinistExtension\Extension: ~
-```
+    ```
 
 The previous examples were based on a SQLite database with two tables. The tables are defined as follows.
 
