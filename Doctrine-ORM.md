@@ -20,5 +20,5 @@ default:
   extensions:
     \DerpTest\Behat\MachinistExtension\Extension:
       doctrine-orm:
-        entity_manager: [default, reporting]
+        entity_managers: [default, reporting]
 ```
