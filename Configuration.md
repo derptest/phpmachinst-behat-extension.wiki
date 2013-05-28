@@ -20,11 +20,12 @@ PDO stores are for direct connections to the data store.
 * [MongoDB](MongoDB-Store-Configuration)
 
 ### Doctrine Stores
+**Not yet implemented**
 
 Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require the extension to be installed.
 
-* [Dotrine (ORM)](Doctrine-ORM-Store-Configuration) _This is the Doctrine implementation for relational databases._
-* [Doctrine MongoDB (ODM)](Doctrine-ODM-MongoDB) _This is the MongoDB implementation of Doctrine ODM for document databases._
+* [Dotrine (ORM)](Doctrine-ORM-Store-Configuration) _This is the Doctrine implementation for relational databases. **Not yet implemented**_
+* [Doctrine MongoDB (ODM)](Doctrine-ODM-MongoDB) _This is the MongoDB implementation of Doctrine ODM for document databases. **Not yet implemented**_
 
 ## Blueprints
 Blueprints are the representation of data structures within PHP Machinist.  They are configured with the following:
