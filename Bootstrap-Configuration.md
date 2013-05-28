@@ -26,6 +26,7 @@ If you want to configure PHP Machinist via the bootstrap, you will need to perfo
         )
     );
     
+    // Make a blueprint for user and define the relationship between user and company
     Machinist::Blueprint(
         'user',
         array(
