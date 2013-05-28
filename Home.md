@@ -1,5 +1,5 @@
 ## PHP Machinist Behat Extension
-[![Build Status](https://travis-ci.org/derptest/phpmachinst-behat-extension.png?branch=master)](https://travis-ci.org/derptest/phpmachinst-behat-extension)(https://travis-ci.org/derptest/phpmachinst)
+[![Build Status](https://travis-ci.org/derptest/phpmachinst-behat-extension.png?branch=master)](https://travis-ci.org/derptest/phpmachinst-behat-extension)
 ### Overview
 The PHP Machinist Behat Extension allows you to manage data fixtures via simple Behat steps. Following these steps to utilize the extension in your Behat feature tests:
 
