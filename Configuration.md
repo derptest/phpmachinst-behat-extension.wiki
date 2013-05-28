@@ -19,8 +19,7 @@ PDO stores are for direct connections to the data store.
 * [MySQL (PDO)](PDO-MySQL-Store-Configuration)
 * [MongoDB](MongoDB-Store-Configuration)
 
-### Doctrine Stores
-**Not yet implemented**
+### Doctrine Stores (coming soon)
 
 Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require the extension to be installed.
 
