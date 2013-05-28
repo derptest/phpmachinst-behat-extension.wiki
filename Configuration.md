@@ -23,7 +23,7 @@ PDO stores are for direct connections to the data store.
 
 Doctrine stores are specifically for use with the [Behat Symfony2 Extension](http://extensions.behat.org/symfony2/index.html) and require the extension to be installed.  Doctrine stores require no store or blueprint configuration as it will use the information in the Doctrine object manager to automatically determine that data.
 
-* [Dotrine (ORM)](Doctrine-ORM-Store-Configuration) _This is the Doctrine implementation for relational databases. **Not yet implemented**_
+* [Dotrine (ORM)](Doctrine-ORM) _This is the Doctrine implementation for relational databases. **Not yet implemented**_
 * [Doctrine MongoDB (ODM)](Doctrine-ODM-MongoDB) _This is the MongoDB implementation of Doctrine ODM for document databases. **Not yet implemented**_
 
 ## Blueprints
