@@ -1,3 +1,5 @@
+**BE SUPER CAREFUL WITH DASHES (-) AS THEY WILL BE CONVERTED TO UNDERSCORES (_) AND YOU MAY GET BLUEPRINT OR STORE NOT FOUND ERRORS IF  YOU USE THEM**
+
 Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.  Configuration can be done in the conventional Machinist fashion in a bootstrap file as well as with the `behat.yml`.  Please remember that the YAML based configuration allows you to override your settings for multiple environments.  There is a quick om enabling the context for bootstrap configuration [here](Bootstrap Configuration).
 
 _There are many reason for using code based configuration of store and machines.  If you are migrating from an earlier version of PHP Machinist with Behat, multiple testing platforms that utilize PHP Machinist, or just plain prefer configuring via code over YAML configuration, code configuration may be your best bet.  Either way is perfectly acceptable but the YAML configuration provides for environment based configuration.  For information regarding code based configuration, see the [PHP Machinist](https://github.com/derptest/phpmachinst) documentation._
@@ -27,6 +29,7 @@ Doctrine stores are specifically for use with the [Behat Symfony2 Extension](htt
 * [Doctrine MongoDB (ODM)](Doctrine-ODM-MongoDB) _This is the MongoDB implementation of Doctrine ODM for document databases. **Not yet implemented**_
 
 ## Blueprints
+
 Blueprints are the representation of data structures within PHP Machinist.  They are configured with the following:
 * Default values for properties of those data entities.  Default values are extremely helpful when dealing with entity properties that are inconsequential to the application logic and flow but are required by the entity definition in the underlying data store.  Having defaults saves a great deal of time as well as reduces clutter in your Behat feature steps as you represent the data in table form.
 * Relationships with other blueprints.  These relationships definitions will allow PHP Machinist to link data entities together without the user having to maintain IDs and state.  This is especially helpful for data stores that automatically generate ID values.
