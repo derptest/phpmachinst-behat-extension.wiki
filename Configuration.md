@@ -1,4 +1,4 @@
-**BE SUPER CAREFUL WITH DASHES (-) AS THEY WILL BE CONVERTED TO UNDERSCORES (_) AND YOU MAY GET BLUEPRINT OR STORE NOT FOUND ERRORS IF  YOU USE THEM**
+**BE SUPER CAREFUL WITH DASHES (-) IN YOUR CONFIG AS THEY MAY BE CONVERTED TO UNDERSCORES (_) AND YOU MAY GET BLUEPRINT OR STORE NOT FOUND ERRORS IF  YOU USE THEM**
 
 Configuration of the Machinist extension allows you to pick your Stores and define your Blueprints.  Configuration can be done in the conventional Machinist fashion in a bootstrap file as well as with the `behat.yml`.  Please remember that the YAML based configuration allows you to override your settings for multiple environments.  There is a quick om enabling the context for bootstrap configuration [here](Bootstrap Configuration).
 
