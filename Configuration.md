@@ -9,6 +9,14 @@ Configuration of PHP Machinist is performed in three segments: general settings,
 ## General Settings
 The following general settings are available:
 * `truncate_on_wipe`: This setting will determine if `wipe()` and `wipeAll()` and their associated Behat steps will remove data via a delete command or use truncate on data stores that support a truncate.  _This setting defaults to `false`._
+    ```
+    # behat.yml
+    default:
+      # ...
+      extensions:
+        \DerpTest\Behat\MachinistExtension\Extension:
+          truncate_on_wipe: true
+    ```
 
 ## Stores
 Stores must be configured to inform PHP Machinist where to connect and what proprietary Data Manipulation Language (DML) commands for the particular type of store.  Stores are given aliases or names to allow them to more easily be identified when creating the segment for configuration, blueprints.
