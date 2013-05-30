@@ -4,7 +4,11 @@ Configuration of the Machinist extension allows you to pick your Stores and defi
 
 _There are many reason for using code based configuration of store and machines.  If you are migrating from an earlier version of PHP Machinist with Behat, multiple testing platforms that utilize PHP Machinist, or just plain prefer configuring via code over YAML configuration, code configuration may be your best bet.  Either way is perfectly acceptable but the YAML configuration provides for environment based configuration.  For information regarding code based configuration, see the [PHP Machinist](https://github.com/derptest/phpmachinst) documentation._
 
-Configuration of PHP Machinist is performed in two segments Stores and Blueprints.
+Configuration of PHP Machinist is performed in three segments: general settings, Stores and Blueprints.
+
+## General Settings
+The following general settings are available:
+* `truncate_on_wipe`: This setting will determine if `wipe()` and `wipeAll()` and their associated Behat steps will remove data via a delete command or use truncate on data stores that support a truncate.  _This setting defaults to `false`._
 
 ## Stores
 Stores must be configured to inform PHP Machinist where to connect and what proprietary Data Manipulation Language (DML) commands for the particular type of store.  Stores are given aliases or names to allow them to more easily be identified when creating the segment for configuration, blueprints.
