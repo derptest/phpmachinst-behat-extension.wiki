@@ -9,7 +9,7 @@ Configuration of PHP Machinist is performed in three segments: general settings,
 ## General Settings
 The following general settings are available:
 * `truncate_on_wipe`: This setting will determine if `wipe()` and `wipeAll()` and their associated Behat steps will remove data via a delete command or use truncate on data stores that support a truncate.  _This setting defaults to `false`._
-    ```
+    ```yaml
     # behat.yml
     default:
       # ...
