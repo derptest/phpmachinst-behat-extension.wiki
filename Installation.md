@@ -7,7 +7,7 @@ Installation is accomplished via [Composer](http://getcomposer.org).
 1. Define dependencies in your `composer.json`:
 ```javascript
 	{
-	"require": {
+	"require-dev": {
 	        ...
 	
 	        "derptest/phpmachinist-behat-extension": "*"
